@@ -204,7 +204,7 @@ end
 
 ```ts
 
-routine factorial(number: i nteger) : integer
+routine factorial(number: integer) : integer
 is
     if num /= 1 then
         return num * factorial(num - 1);
