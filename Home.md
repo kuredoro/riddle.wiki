@@ -12,8 +12,8 @@ var a                is true;   // [example 2]
 var b                is 4.3     // [example 3]
 ```
 
--   not mandatory semicolumns at the end of line
--   not mandatory dtype if the assignment is right
+-   semicolons at the end of line are not mandatory
+-   the type is not mandatory if an initial value is specified
 
 ### Type declaration
 
@@ -25,14 +25,14 @@ Type is one of the following list or identifier(**[TBD]**)
 2. **`real`** - both positive and negative
 3. **`boolean`** - **`true`** and **`false`**
 
-**[TODO]** **[TBD]** What are min-max vals?
+Integers and real numbers are stored using 64 bits, akin to the `long long` and `double` in C++.
 
 #### User Type
 
 1. Record
 2. Array
 
-The assignment in case of user-defined variable works like [ussignmaent by reference](#terminology)
+The assignment in case of user-defined variable works like [assignment by reference](#terminology)
 
 ##### Record
 
@@ -46,7 +46,7 @@ type MyRecordType is record
 end
 ```
 
-Members are accessid with the dot notation
+Members are accessed with the dot notation
 
 ```ts
 var dot: MyRecordType;
@@ -59,15 +59,15 @@ dot.selected := false;
 
 **Arrays in our language are indexed from 1**
 
-The length parameter (one in the paranthesis) is not required( It's not specified only for specifying subroutine parameters and is accessible by [dotted notation](**[TODO]**))
+The length parameter (specified between brackets) is required except in routine parameters. It must be a compile-time constant. It can be read using the [dot notation](**[TODO]**) with the property `length`.
 
 Simple array:
 
 ```ts
-var length : integer is 4;
-type myArray is array [ length ] integer;
-var array : myArray;
-array[2] := 3;
+type MyArray is array [ 4 ] integer;
+var myArray : MyArray;
+myArray[2] := 3;
+myArray[1] := myArray.length
 ```
 
 2D array:
@@ -76,12 +76,11 @@ array[2] := 3;
 type Array1D is array [ 4 ] integer;
 type Array2D is array [ 4 ] Array1D;
 
-var array : Array2D;
-array[3][2] := 3;
+var myArray : Array2D;
+myArray[3][2] := 3;
 ```
 
-**[TBD]** The element index is specified dynamically (using the syntax of expression). This allows
-organizing array processing in loops.
+**[TBD]** The element index is specified dynamically (using the syntax of expression). This allows organizing array processing in loops.
 
 ### Statements
 
@@ -93,24 +92,22 @@ organizing array processing in loops.
 
 #### Assignment
 
-Assignment performs evaluating an the value of the expression specified in the right
-part of the statement, and copying it to the variable whose name is specified in the lest
-part.
+Assignment evaluates the value of the expression specified in the right part of the statement and copies it to the variable whose name is specified in the left part.
 
 ```ts
 var a is 3;
-var a := a + 4;
+a := a + 4;
 ```
 
-Types of the name from the left part should conform the type of the expression.
+Type of the variable from the left side should conform the type of the expression.
 
 [Conformance table](#conformance_table)
 
-Only in case of user-defined types works like [ussignmaent by reference](#terminology)
+Only in case of user-defined types works like [assignment by reference](#terminology)
 
 #### Routine
 
-Remember, that routine call makes an [assignment](#assignment) of arguments
+Remember that a routine call makes an [assignment](#assignment) of arguments
 
 ```ts
 routine myFunction(a: integer, b:integer) : integer
@@ -130,9 +127,9 @@ end
 
 #### For
 
-The looping varibale should always be an integer and shoild be declared in the loop
+The looping varibale should always be an integer and should be declared in the loop
 
-Assignments to the loop var are forbidden
+Assignments to the loop variable are forbidden
 
 ```ts
 var length : integer is 100;
@@ -170,7 +167,7 @@ end
 
 ## Some meaningful code
 
-0. 2D array and matrix multipliction task
+0. 2D array and matrix multiplication task
 
 ```ts
 routine main(time : integer) is
