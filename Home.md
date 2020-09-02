@@ -16,6 +16,15 @@ var b                is 4.3     // [example 3]
 -   the type is not mandatory if an initial value is specified
 -   variable name could start only with latin letters (upper or lower), the next chars could me latine letters, digits or '_' symbol
 
+### Comments
+
+- only single line comments available in the language e.g
+
+```ts
+// comment
+var a                is true;   // [example 2]
+```
+
 ### Type declaration
 
 Type is one of the following list or identifier(**[TBD]**)
