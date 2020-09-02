@@ -14,6 +14,7 @@ var b                is 4.3     // [example 3]
 
 -   semicolons at the end of line are not mandatory
 -   the type is not mandatory if an initial value is specified
+-   variable name could start only with latin letters (upper or lower), the next chars could me latine letters, digits or '_' symbol
 
 ### Type declaration
 
