@@ -71,11 +71,12 @@ routine main(input: integer) : integer is
         end
     end
     if counter then
-        return counter
+        return counter;
+    else
+        return 0;
     end
 end
 ```
-**TODO**: all branches of a routine must return a value
 
 
 ### A bit of structures and their assignment
@@ -136,11 +137,11 @@ end
 ### Collatz numbers
 
 ```ts
-type BigArray is array [100000]
+type BigArray is array [100000] integer
 
 var nums: BigArray  // initialized with zeros
 
-routine collatz (n: integer)
+routine collatz (n: integer) is
     var i is 1;
     while nums[i] /= 1 loop
         if nums[i] % 2 = 0 then
@@ -336,5 +337,89 @@ routine main(m : integer) is
     c.y := 1.0
     a := c
     c := Add_Vr(a, b)
+end
+```
+
+
+### Simple record
+
+```ts
+type BigArray is array [100000] integer
+
+type Human is record
+    var id                  :   integer     
+    var height              :   real
+    var hasHighterEducation :   boolean
+    var test                :   BigArray
+end
+
+routine main (n: integer) is
+    var i : Human;
+    i.height := 167.8;
+    i.id := 12345;
+    i.test[5] = 345;
+    print(i)
+end
+```
+
+
+### Some arithmetics
+
+```ts
+routine foo(number: integer) : integer
+is
+   return i*3/5+7*8+6.7
+end
+
+routine main(num : integer) : integer is
+    var a is foo(num);
+    return a-74%3;
+end
+```
+
+
+### Infinite loop & type aliases
+
+```ts
+type int is integer
+type bool is boolean
+var b : float
+
+routine main(m : integer) :integer is
+    b := 5.2
+    var i is 1
+    while i <= 5 loop
+        if i%2 = 0 then
+            b := b + 0.5
+        end
+    end
+    return b
+end
+```
+
+
+### Weird Collatz? idk
+
+```ts
+type BigArray is array [100000] integer
+
+var nums: BigArray  // initialized with zeros
+
+routine collatz (n: integer) :integer is
+    var i is 1;
+    while nums[i] /= 1 loop
+        if nums[i] % 2 = 0 then
+            nums[i+1] := nums[i] / 2
+            if nums[i] % 6 = 0 then
+                return i
+            else
+                return 0
+            end
+        else
+            nums[i+1] := nums[i] * 3 + 1
+        end
+        i := i + 1
+    end
+    print(i)
 end
 ```
