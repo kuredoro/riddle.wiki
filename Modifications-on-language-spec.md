@@ -31,3 +31,6 @@ end
 
 - Parameter declaration type is parsed as Type, not Identifier
 > The grammar defines that `ParameterDeclaration ::= Identifier ':' Identifier`. This prohibits us from writing something like `routine dijkstra (graph: array array integer)`, or even simply using any primitive type without aliasing it. We decided to change it such that it becomes `ParameterDeclaration ::= Identifier ':' Type`
+
+- Add RoutineCall as Primary
+> According to the given grammar, a routine call cannot be part of an expression. This means they cannot be even used in simple assignment or basically anything other than for a side effect (no return value used). We modified this so that a `RoutineCall` can be considered a `Primary`, thus allowing its use in `Expression`s
