@@ -28,3 +28,6 @@ routine dijkstra (graph: Graph) is
   // ...
 end
 ```
+
+- Parameter declaration type is parsed as Type, not Identifier
+> The grammar defines that `ParameterDeclaration ::= Identifier ':' Identifier`. This prohibits us from writing something like `routine dijkstra (graph: array array integer)`, or even simply using any primitive type without aliasing it. We decided to change it such that it becomes `ParameterDeclaration ::= Identifier ':' Type`
