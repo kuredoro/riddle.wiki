@@ -193,7 +193,7 @@ end
 | --------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | integer   | integer    | direct value copying                                                                                                                             |
 | integer   | real       | copying with rounding to nearest integer                                                                                                         |
-| integer   | boolean    | `true` is converted to intege Node is record <br/> `false` is converted to integer 0                                                             |
+| integer   | boolean    | `true` is converted to integer 1 <br/> `false` is converted to integer 0                                                             |
 | real      | real       | direct value copying                                                                                                                             |
 | real      | integer    | integer is generalized to real                                                                                                                   |
 | real      | boolean    | `true` is converted to real `1.0`,<br/> `false` – to real `0.0`                                                                                  |
