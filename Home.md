@@ -185,6 +185,7 @@ end
 | **`var`**     | **`record`**  | **`end`**     | **`type`** | **`array`** | **`while`**  |
 | **`loop`**    | **`reverse`** | **`for`**     | **`in`**   | **`if`**    | **`then`**   |
 | **`else`**    | **`routine`** | **`and`**     | **`or`**   | **`xor`**   | **`return`** |
+|**`not`**      |               |               |            |             |              |
 
 ### Conformance table
 
