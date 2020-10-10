@@ -28,7 +28,7 @@ Yes. Depending on the value of `x`, it will be equivalent to either `0..4` or `1
 ## `[not] IntegerLiteral`
 > What does `[not] IntegerLiteral` in the grammar mean, and why is it not `BooleanLiteral`?
 
-I am not sure, but it is a mistake. You can use `not` with booleans, and integers can be case to booleans.
+I am not sure, but it is a mistake. You can use `not` with booleans, and integers can be cast to booleans.
 
 ## `reverse` invalid range
 > What would be the range expressed by `reverse x..y`, where `x > y`?
